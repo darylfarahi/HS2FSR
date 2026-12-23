@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <GamePath Condition="'$(GamePath)'==''">E:\SteamLibrary\steamapps\common\HoneySelect2</GamePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(GamePath)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(GamePath)\HoneySelect2_Data\Managed\UnityEngine*.dll" Private="false" />
+  </ItemGroup>
+</Project>
