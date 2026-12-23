@@ -1,18 +1,28 @@
 # HS2 FSR
 
-Plugin BepInEx 5 (Mono) untuk Honey Select 2 Libido DX: render 3D di resolusi lebih rendah, lalu di-upscale dengan AMD FSR 1.0.
+A BepInEx 5 (Mono) plugin for Honey Select 2 Libido DX that renders 3D graphics at a lower resolution and then upscales them using AMD FSR 1.0.
 
-> **Status: alpha, belum dites di game.**
+> **Status: Alpha, not yet tested in-game.**
 
-Mode: Off, UltraQuality, Quality, Balanced, Performance, plus slider Sharpness (F1).
-Tanpa `fsr1.unity3d`, plugin memakai upscale bilinear biasa (**bukan FSR**).
+Modes: Off, UltraQuality, Quality, Balanced, and Performance, with an additional Sharpness slider (F1).
 
-## Build
-1. Shader: di Unity dengan versi yang sama seperti game, salin isi `UnityBundle/Assets` ke `Assets`, lalu **Tools > Build FSR Bundle**.
-2. Plugin: `cd Plugin` lalu `dotnet build -c Release -p:GamePath="D:\...\HoneySelect2"`.
+If `fsr1.unity3d` is missing, the plugin falls back to standard bilinear upscaling (**not FSR**).
 
-## Pasang
-Salin `HS2FSR.dll` dan `fsr1.unity3d` ke `BepInEx/plugins/HS2FSR/`. Jangan pasang bersamaan dengan plugin XeSS.
+## Building
 
-## Kredit
-FSR 1.0 oleh AMD, lisensi MIT (`UnityBundle/Assets/FSR-license.txt`).
+1. **Shader:** Open Unity using the same version as the game. Copy the contents of `UnityBundle/Assets` into `Assets`, then select **Tools > Build FSR Bundle**.
+2. **Plugin:** Run the following commands:
+
+   `cd Plugin`
+
+   `dotnet build -c Release -p:GamePath="D:\...\HoneySelect2"`
+
+## Installation
+
+Copy `HS2FSR.dll` and `fsr1.unity3d` into `BepInEx/plugins/HS2FSR/`.
+
+Do not install this alongside the XeSS plugin.
+
+## Credits
+
+FSR 1.0 by AMD, licensed under the MIT License (`UnityBundle/Assets/FSR-license.txt`).
